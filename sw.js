@@ -200,7 +200,9 @@ async function cacheFirstWithExpiration(request, cacheName, maxEntries, maxAgeSe
       const headers = new Headers(networkResponse.headers);
       headers.set('sw-cached-time', Date.now().toString());
 
-      const responseToCache = new Response(networkResponse.body, {
+      // 用 clone() 的 body 建缓存副本：直接使用原 body 会把它锁定并读空，
+      // 返回给页面的 networkResponse 就不可读了（首次图片/字体加载失败）。
+      const responseToCache = new Response(networkResponse.clone().body, {
         status: networkResponse.status,
         statusText: networkResponse.statusText,
         headers: headers,

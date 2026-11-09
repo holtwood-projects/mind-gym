@@ -70,6 +70,12 @@ fi
 cp "$TEMP_DIR/app.js" "$DIST_DIR/"
 cp -R "$TEMP_DIR/src" "$DIST_DIR/"
 
+# 重新生成 Tailwind 产物：仓库里的 assets/app.css 只是构建缓存，
+# 直接复制会把改了 styles/ 但忘记重建的旧 CSS 发布出去。
+echo "[build] Building CSS..."
+(cd "$ROOT_DIR" && npm run build:css)
+echo "[build] ✓ CSS built"
+
 # Copy assets (including generated icons)
 cp -R "$ROOT_DIR/assets" "$DIST_DIR/"
 
@@ -98,17 +104,24 @@ required_files=(
   "assets/icon-512.png"
 )
 
+missing=0
 for file in "${required_files[@]}"; do
   if [[ -f "$DIST_DIR/$file" ]]; then
     echo "  ✓ $file"
   else
     echo "  ✗ $file missing" >&2
-    # Don't fail for optional files
+    # 图标可缺失（浏览器会回退），其余文件缺失视为构建失败。
     if [[ "$file" == "assets/icon-192.png" ]] || [[ "$file" == "assets/icon-512.png" ]]; then
       echo "    Warning: PWA icons may be missing"
+    else
+      missing=1
     fi
   fi
 done
+if [[ "$missing" -ne 0 ]]; then
+  echo "[build] Required files are missing; refusing to produce a broken dist" >&2
+  exit 1
+fi
 
 # Show size
 echo ""
