@@ -23,15 +23,15 @@ Card themes include emoji, numbers, letters, geometric shapes, and solid colors.
 
 The game works with touch, mouse, and keyboard.
 
-| Key | Action |
-| --- | --- |
-| `↑` `↓` `←` `→` | Move the cursor |
-| `Enter` / `Space` | Flip the selected card |
-| `N` | Start a new round |
-| `P` | Pause or resume |
-| `H` | Use a hint |
-| `J` | Answer “same as N steps back” in N-back |
-| `Esc` | Close dialogs and panels |
+| Key               | Action                                  |
+| ----------------- | --------------------------------------- |
+| `↑` `↓` `←` `→`   | Move the cursor                         |
+| `Enter` / `Space` | Flip the selected card                  |
+| `N`               | Start a new round                       |
+| `P`               | Pause or resume                         |
+| `H`               | Use a hint                              |
+| `J`               | Answer “same as N steps back” in N-back |
+| `Esc`             | Close dialogs and panels                |
 
 ## Offline use and privacy
 
@@ -86,15 +86,15 @@ npx serve .
 
 支持触屏、鼠标和键盘。
 
-| 按键 | 作用 |
-| --- | --- |
-| `↑` `↓` `←` `→` | 移动光标 |
-| `Enter` / `Space` | 翻开当前卡牌 |
-| `N` | 开始新一局 |
-| `P` | 暂停或继续 |
-| `H` | 使用提示 |
-| `J` | 在 N-back 中判断“与 N 步前相同” |
-| `Esc` | 关闭弹窗或面板 |
+| 按键              | 作用                            |
+| ----------------- | ------------------------------- |
+| `↑` `↓` `←` `→`   | 移动光标                        |
+| `Enter` / `Space` | 翻开当前卡牌                    |
+| `N`               | 开始新一局                      |
+| `P`               | 暂停或继续                      |
+| `H`               | 使用提示                        |
+| `J`               | 在 N-back 中判断“与 N 步前相同” |
+| `Esc`             | 关闭弹窗或面板                  |
 
 ## 离线与隐私
 
