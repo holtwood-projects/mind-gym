@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed / 修复
 
+- **开发依赖安全更新**：升级 Jest 30 与补丁依赖，并对上游尚未吸收修复版本的 `glob` / `minimatch` 加受限 override；`npm audit` 当前为 0。
 - **Pages 部署可能发布过期 CSS**：`scripts/prepare-deploy.sh` 原来直接复制已提交的 `assets/app.css`，改动 `styles/` 后若忘记重建就会发布旧样式；现在部署前执行 `npm run build:css`，并在必需文件缺失时以非零退出码中止。
 - **Service Worker 首次缓存图片/字体时返回不可读响应**：`cacheFirstWithExpiration` 用原 `networkResponse.body` 构造缓存副本，body 被锁定后返回给页面的响应无法读取；改用 `networkResponse.clone().body`，首次加载不再依赖刷新命中缓存。新增 `__tests__/service-worker-cache.test.js`，用 Node `Response`/`ReadableStream` mock 断言首次响应与缓存副本均可读；该用例在旧实现上失败
 - **每日挑战完成状态永不写入**：`onDailyStart` 只写局部变量，GameState 的 `dailyActive` 恒为 false，导致 win pipeline 的 `markDailyDone` 步骤与完成 toast 永不执行；现通过 `initGame(diffKey, { dailyActive, dailySeed })` 参数透传真实值

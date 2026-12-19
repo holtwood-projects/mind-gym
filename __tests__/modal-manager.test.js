@@ -9,6 +9,7 @@ describe('ModalManager', () => {
   let manager;
   let modalEl;
   let mockDocument;
+  let activeElementSpy;
 
   beforeEach(() => {
     // 创建模拟 DOM 环境
@@ -34,13 +35,15 @@ describe('ModalManager', () => {
     };
 
     // 模拟全局 document
-    global.document = mockDocument;
+    activeElementSpy = jest
+      .spyOn(document, 'activeElement', 'get')
+      .mockImplementation(() => mockDocument.activeElement);
 
     manager = new ModalManager();
   });
 
   afterEach(() => {
-    delete global.document;
+    activeElementSpy.mockRestore();
   });
 
   describe('constructor', () => {
